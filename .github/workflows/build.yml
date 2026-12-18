@@ -1,4 +1,3 @@
-
 name: Build ROHAN AI APK
 
 on:
@@ -29,7 +28,7 @@ jobs:
       - name: Extract Android Project ZIP
         run: |
           mkdir extracted
-          unzip -q ROHAN_AI_Android_Project.zip -d extracted
+          unzip -q ROHAN_AI_ANDROID_FIXED_2026.zip -d extracted
 
           PROJECT_DIR=$(find extracted -type f \
             \( -name settings.gradle -o -name settings.gradle.kts \) \
@@ -60,3 +59,4 @@ jobs:
           name: ROHAN-AI-APK
           path: extracted/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          
